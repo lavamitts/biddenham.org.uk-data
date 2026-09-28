@@ -1,4 +1,6 @@
+import json
 import os
+from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 # Canvas configuration
@@ -8,6 +10,12 @@ CANVAS_COLOR = (255, 255, 255)  # White background fallback
 
 # Background configuration
 BG_FILENAME = "badges-background.png"
+
+HOME_TEAM_FILE = "biddenham.png"
+PREFIX = "biddenham"
+# HOME_TEAM_FILE = "lutonian.png"
+# PREFIX = "lutonian"
+
 
 # Badge configuration
 ORIGINAL_SIZE = (225, 225)
@@ -27,17 +35,14 @@ FONT_SIZE = 27
 TEXT_COLOR = (0, 0, 0)  # Black text
 
 # Club dataset mapping filenames to display names
-clubs = {
-    "biddenham.png": "Biddenham Cricket Club",
-    "bedford.png": "Bedford Cricket Club",
-    "dunstable.png": "Dunstable Town Cricket Club",
-    "flitwick.png": "Flitwick Cricket Club",
-    "ickwell.png": "Ickwell Cricket Club",
-    "luton-town-and-indians.png": "Luton Town and Indians Cricket Club",
-    "lutonian.png": "Lutonian Cricket Club",
-    "queens-park-westfield.png": "Queen's Park Westfield Cricket Club",
-    "southill-park.png": "Southill Park Cricket Club",
-}
+config_folder = "cricket_badges/config/"
+# clubs_file_path = Path(f"{config_folder}config-premier-2026.json")
+clubs_file_path = Path(f"{config_folder}config-division-one-2027.json")
+
+
+# Read the data into the clubs dictionary
+with open(clubs_file_path, "r", encoding="utf-8") as file:
+    clubs = json.load(file)
 
 
 def wrap_text(text, font, max_width):
@@ -168,8 +173,7 @@ def create_fixture_image(left_filename, right_filename, output_filename):
 
 
 def main():
-    home_team_file = "biddenham.png"
-    opponents = [img for img in clubs.keys() if img != home_team_file]
+    opponents = [img for img in clubs.keys() if img != HOME_TEAM_FILE]
 
     # Ensure output directory exists
     os.makedirs("cricket_badges/output", exist_ok=True)
@@ -178,15 +182,15 @@ def main():
     print("Generating Round 1 (Biddenham Home matches)...")
     for opponent in opponents:
         opponent_clean_name = opponent.replace(".png", "")
-        output_name = f"cricket_badges/output/1_home_biddenham_vs_{opponent_clean_name}.webp"
-        create_fixture_image(home_team_file, opponent, output_name)
+        output_name = f"cricket_badges/output/1_home_{PREFIX}_vs_{opponent_clean_name}.webp"
+        create_fixture_image(HOME_TEAM_FILE, opponent, output_name)
 
     # Round 2: Biddenham Away (Right side)
     print("\nGenerating Round 2 (Biddenham Away matches)...")
     for opponent in opponents:
         opponent_clean_name = opponent.replace(".png", "")
-        output_name = f"cricket_badges/output/2_away_{opponent_clean_name}_vs_biddenham.webp"
-        create_fixture_image(opponent, home_team_file, output_name)
+        output_name = f"cricket_badges/output/2_away_{opponent_clean_name}_vs_{PREFIX}.webp"
+        create_fixture_image(opponent, HOME_TEAM_FILE, output_name)
 
 
 if __name__ == "__main__":
