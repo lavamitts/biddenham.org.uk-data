@@ -1,7 +1,6 @@
 import curses
 import json
 import os
-# from common.messager import Messager
 
 
 def select_docx_file(folder_path, extension: str = None):
@@ -34,25 +33,64 @@ def select_docx_file(folder_path, extension: str = None):
             curses.start_color()
             curses.use_default_colors()
 
-        # Keep track of which file is currently highlighted
+        # Keep track of which file is currently highlighted and scroll position
         current_row = 0
+        scroll_offset = 0
 
         while True:
             stdscr.clear()
+            height, width = stdscr.getmaxyx()
 
-            # Display instructions
-            stdscr.addstr(0, 0, "Use Up  Down arrows to navigate, Enter to select, Escape to exit.", curses.A_REVERSE)
-            stdscr.addstr(1, 0, f"Folder: {folder_path}\n")
+            # Handle very small terminal windows gracefully
+            if height < 6 or width < 20:
+                stdscr.addstr(0, 0, "Terminal window is too small.")
+                stdscr.refresh()
+                key = stdscr.getch()
+                if key == 27:
+                    return None
+                continue
 
-            # Draw the list of files
-            for idx, filename in enumerate(files):
-                # Highlight the currently selected row
-                if idx == current_row:
+            # Display instructions and folder path safely within width limits
+            instructions = "Use Up/Down arrows to navigate, Enter to select, Esc to exit."
+            if width > len(instructions):
+                stdscr.addstr(0, 0, instructions[: width - 1], curses.A_REVERSE)
+
+            folder_display = f"Folder: {folder_path}"
+            if width > len(folder_display):
+                stdscr.addstr(1, 0, folder_display[: width - 1])
+
+            # Calculate available rows for file listing
+            header_offset = 3
+            max_display_rows = height - header_offset - 1
+            if max_display_rows < 1:
+                max_display_rows = 1
+
+            # Adjust scroll offset to keep the current row visible
+            if current_row < scroll_offset:
+                scroll_offset = current_row
+            elif current_row >= scroll_offset + max_display_rows:
+                scroll_offset = current_row - max_display_rows + 1
+
+            # Draw the visible subset of files
+            for i in range(max_display_rows):
+                file_idx = scroll_offset + i
+                if file_idx >= len(files):
+                    break
+
+                filename = files[file_idx]
+
+                # Truncate filename if it exceeds the terminal width
+                max_len = width - 4
+                if max_len > 0 and len(filename) > max_len:
+                    filename = filename[: max_len - 3] + "..."
+
+                row_pos = header_offset + i
+                if file_idx == current_row:
                     stdscr.attron(curses.A_STANDOUT)
-                    stdscr.addstr(idx + 3, 2, filename)
+                    stdscr.addstr(row_pos, 2, filename)
                     stdscr.attroff(curses.A_STANDOUT)
                 else:
-                    stdscr.addstr(idx + 3, 2, filename)
+                    stdscr.addstr(row_pos, 2, filename)
 
             stdscr.refresh()
 
@@ -64,6 +102,10 @@ def select_docx_file(folder_path, extension: str = None):
                 current_row = (current_row - 1) % len(files)
             elif key == curses.KEY_DOWN:
                 current_row = (current_row + 1) % len(files)
+            elif key == curses.KEY_PPAGE:  # Page up
+                current_row = max(0, current_row - max_display_rows)
+            elif key == curses.KEY_NPAGE:  # Page down
+                current_row = min(len(files) - 1, current_row + max_display_rows)
             elif key in [curses.KEY_ENTER, 10, 13]:  # Enter keys
                 return files[current_row]
             elif key == 27:  # Escape key

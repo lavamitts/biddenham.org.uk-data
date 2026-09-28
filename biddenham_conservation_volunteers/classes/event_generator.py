@@ -2,7 +2,8 @@ from .event import Event
 from docx import Document
 import os
 import sys
-import utils.string_utils as su
+
+# import utils.string_utils as su
 import utils.file_utils as fu
 from common.style import Colour
 
