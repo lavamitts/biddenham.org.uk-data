@@ -1,0 +1,60 @@
+<!-- wp:tribe/event-datetime {"className":"date icon"} /-->
+<!-- wp:tribe/event-price {"className":"price icon"} /-->
+
+<!-- wp:paragraph -->
+<p>On Tuesday, 5th January 2027, our film is <strong><a title="Read about A Star Is Born on IMDB" href="https://www.imdb.com/title/tt1517451/" target="_blank" rel="noopener">A Star Is Born</a></strong>, certification R, which was released in 2018.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"right"} -->
+<figure class="wp-block-image alignright rounded"><img src="/wp-content/uploads/2026/10/a-star-is-born.webp" alt="A Star Is Born film poster"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">About A Star Is Born</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Jackson Maine, a seasoned rock musician, discovers Ally, a struggling singer-songwriter with immense talent. He champions her, helping her overcome insecurities and catapulting her into the spotlight. As their professional and personal lives intertwine, they fall deeply in love. Jack's mentorship paves the way for Ally's meteoric rise to fame, transforming her into a pop sensation. However, the pressures of success and Jack's personal demons begin to strain their relationship. The film explores the intricate balance between artistry, ambition, and the sacrifices demanded by the music industry, portraying a powerful, emotional journey of love, loss, and the pursuit of dreams. It's a poignant look at two artists navigating the dazzling yet brutal world of entertainment.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"star icon"} -->
+<p class="star icon">Starring <strong>Lady Gaga, Bradley Cooper, Sam Elliott</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"time icon"} -->
+<p class="time icon">Running time: <strong>2 hrs 16 mins</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">To book your seat</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Our films are very popular and there are only 56 seats available, so please do book to avoid disappointment. To reserve your seat, email Peter's Picturehouse.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"email icon"} -->
+<p class="email icon"><a href="mailto:peterspicturehouse@gmail.com">peterspicturehouse@gmail.com</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"email icon"} -->
+<p class="phone icon">07818 878491</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The film starts at 7.30pm. We open our doors at 7.00pm, so that viewers can get comfy (bring cushions if you wish) and buy hot drinks, wine, beer and soft drinks. By popular request we also have ice creams for sale too and have an interval in which to enjoy them.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Find out more</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"imdb"} -->
+<p class="imdb"><a href="https://www.imdb.com/title/tt1517451/" rel="noreferrer noopener" onclick="javascript:window.open('https://www.imdb.com/title/tt1517451/'); return false;">&quot;A Star Is Born&quot; on IMDB</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:tribe/event-links /-->
+
+<!-- wp:tribe/event-venue /-->
+
+<!-- wp:tribe/event-organizer /-->

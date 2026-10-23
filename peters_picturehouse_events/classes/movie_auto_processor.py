@@ -1,28 +1,38 @@
-from common.environment_variable import EnvironmentVariable
-from common.style import Colour
-from google import genai
-from io import BytesIO
-from openpyxl.styles import Alignment
-from pathlib import Path
-from peters_picturehouse_events.classes.movie_data_capture import MovieDataCapture
-from peters_picturehouse_events.classes.movie_image import MovieImage
-from PIL import Image
-from requests.auth import HTTPBasicAuth
-from common.messager import Messager
-
-# import base64
+# Standard libraries
 import datetime
 import json
-import openpyxl
 import os
 import re
-import requests
 import urllib.parse
+from io import BytesIO
+from pathlib import Path
+
+# Third party libraries
+import openpyxl
+import requests
+from google import genai
+from openpyxl.styles import Alignment
+from PIL import Image
+from requests.adapters import HTTPAdapter
+from requests.auth import HTTPBasicAuth
+from urllib3.util.retry import Retry
+
+# Common classes
+from common.environment_variable import EnvironmentVariable
+from common.messager import Messager
+from common.style import Colour
+
+# Picture house specific classes
+import peters_picturehouse_events.config as config
+from peters_picturehouse_events.classes.movie_data_capture import MovieDataCapture
+from peters_picturehouse_events.classes.movie_image import MovieImage
+from peters_picturehouse_events.classes.http_client import HttpClient
+
+# Utils
 import utils.date_utils as du
 import utils.device_utils as deu
 import utils.file_utils as fu
 import utils.string_utils as su
-import peters_picturehouse_events.config as config
 
 
 class MovieAutoProcessor:
@@ -148,7 +158,36 @@ class MovieAutoProcessor:
         """
 
         Messager(f"Creating event for movie {self.title} on WordPress", "l2")
-        if self.event_exists(self.title, self.event_date):
+
+        # Get the HTML template
+        event_template: str = os.path.join(config.TEMPLATE_FOLDER, "event_template.html.txt")
+
+        # Open the template
+        with open(event_template, "r", encoding="utf-8") as file:
+            template_content = file.read()
+            # Make replacements
+            self.description = self.replace_placeholders(template_content)
+
+            # Save the description to the event-listing folder
+            event_save_folder = os.path.join(os.getcwd(), "peters_picturehouse_events", "resources", "07. event-listing")
+            event_save_file_name = f"{su.sanitise_string(self.title)}_event.txt"
+            event_save_path = os.path.join(event_save_folder, event_save_file_name)
+            with open(event_save_path, "w+", encoding="utf-8") as file_event_listing:
+                file_event_listing.write(self.description)
+
+        event_exists: bool | None
+        event_exists_error: str | None
+        event_exists, event_exists_error = self.event_exists(self.title, self.event_date)
+
+        # If there is an error in the call to check an event,
+        # this indicates that access to the API is not possible, hence no point in trying
+        # to add the event via API
+        if event_exists_error:
+            Messager(f"Could not creat event for movie {self.title} on WordPress due to an API access error", "error", False)
+            return
+
+        # If the event already exists, then do not try to recreate
+        if event_exists:
             print(f"Event {Colour.CYAN}{self.title}{Colour.RESET} already exists on {self.event_date_str}. Skipping event creation.")
             return
 
@@ -162,17 +201,7 @@ class MovieAutoProcessor:
             # Process the source_url return, needed for the image link in the event and the listing.
             self.year_added, self.month_added = su.get_date_folders_from_url(source_url)
 
-        # print(f"Creating event {Colour.CYAN}{self.title}{Colour.RESET} for {self.event_date_str}.")
-
-        # Get the HTML template
-        event_template: str = os.path.join(config.TEMPLATE_FOLDER, "event_template.html.txt")
-
-        # Open the template
-        with open(event_template, "r", encoding="utf-8") as file:
-            template_content = file.read()
-            # Make replacements
-            self.description = self.replace_placeholders(template_content)
-
+            # Create the API payload
             event_data = {
                 "title": f"Peter's Picturehouse: {self.title}",
                 "description": self.description,
@@ -204,38 +233,47 @@ class MovieAutoProcessor:
                 Messager(f"Failed to create event. Status code: {response.status_code}", "error")
                 # print(f"Failed to create event. Status code: {response.status_code}")
 
-    def event_exists(self, title, start_date_obj):
+    def event_exists(self, title: str, start_date_obj: datetime) -> tuple[bool | None, str | None]:
         """
         Checks if an event with the same title exists on the same start date.
         start_date_obj should be a python date or datetime object.
         """
-        title_sanitised = su.sanitise_string(self.title)
+
+        # Sanitise the title string
+        title_sanitised: str = su.sanitise_string(self.title)
+
         # Create a window for the entire day
-        day_start = start_date_obj.strftime("%Y-%m-%d 00:00:00")
-        day_end = start_date_obj.strftime("%Y-%m-%d 23:59:59")
+        day_start: str = start_date_obj.strftime("%Y-%m-%d 00:00:00")
+        day_end: str = start_date_obj.strftime("%Y-%m-%d 23:59:59")
 
         params = {"start_date": day_start, "end_date": day_end, "per_page": 50}
 
-        response = requests.get(
+        http_client: HttpClient = HttpClient()
+        response = http_client.get(
             config.EVENTS_ENDPOINT,
             params=params,
-            auth=HTTPBasicAuth(
-                config.WORDPRESS_USERNAME,
-                config.WORDPRESS_APPLICATION_KEY,
-            ),
+            username=config.WORDPRESS_USERNAME,
+            application_key=config.WORDPRESS_APPLICATION_KEY,
         )
 
         if response.status_code == 200:
-            existing_events = response.json().get("events", [])
+            response_json = response.json()
+            existing_events = response_json.get("events", [])
 
             # Now we look for the specific title match within that day
             for event in existing_events:
                 wp_title = event.get("title", "")
                 wp_title = su.sanitise_string(wp_title)
                 if title_sanitised in wp_title:
-                    return True
+                    # The event has been found
+                    return True, None
 
-        return False
+        else:
+            # There has been an API level error, we don't really care what kind
+            return None, "error"
+
+        # No errors, but the event has not been found
+        return False, None
 
     def _generate_listing(self):
         """

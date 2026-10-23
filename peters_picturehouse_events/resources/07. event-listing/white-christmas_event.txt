@@ -1,0 +1,60 @@
+<!-- wp:tribe/event-datetime {"className":"date icon"} /-->
+<!-- wp:tribe/event-price {"className":"price icon"} /-->
+
+<!-- wp:paragraph -->
+<p>On Tuesday, 1st December 2026, our film is <strong><a title="Read about White Christmas on IMDB" href="https://www.imdb.com/title/tt0047673/" target="_blank" rel="noopener">White Christmas</a></strong>, certification Approved, which was released in 1954.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"align":"right"} -->
+<figure class="wp-block-image alignright rounded"><img src="/wp-content/uploads/2026/10/white-christmas.webp" alt="White Christmas film poster"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">About White Christmas</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>White Christmas follows successful Broadway performers Bob Wallace and Phil Davis, former U.S. Army buddies, who fall for a talented sister act, Betty and Judy Haynes. Deciding to follow the girls to a snowy Vermont inn for Christmas, they soon discover it's owned by their beloved former commanding officer, General Waverly, who is facing financial ruin due to a severe lack of snow and guests. Driven by deep loyalty and a desire to help their old friend, Bob and Phil devise a heartwarming plan: to stage a magnificent musical show at the inn, hoping to attract crowds and save the business from closure. Their grand scheme combines their considerable talents with the sisters', leading to an unforgettable festive celebration filled with heartwarming melodies, spectacular dance numbers, and blossoming romance, all in the true spirit of friendship and the magic of Christmas.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"star icon"} -->
+<p class="star icon">Starring <strong>Bing Crosby, Danny Kaye, Rosemary Clooney</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"time icon"} -->
+<p class="time icon">Running time: <strong>2 hrs</strong>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">To book your seat</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Our films are very popular and there are only 56 seats available, so please do book to avoid disappointment. To reserve your seat, email Peter's Picturehouse.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"email icon"} -->
+<p class="email icon"><a href="mailto:peterspicturehouse@gmail.com">peterspicturehouse@gmail.com</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"email icon"} -->
+<p class="phone icon">07818 878491</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The film starts at 7.30pm. We open our doors at 7.00pm, so that viewers can get comfy (bring cushions if you wish) and buy hot drinks, wine, beer and soft drinks. By popular request we also have ice creams for sale too and have an interval in which to enjoy them.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Find out more</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"className":"imdb"} -->
+<p class="imdb"><a href="https://www.imdb.com/title/tt0047673/" rel="noreferrer noopener" onclick="javascript:window.open('https://www.imdb.com/title/tt0047673/'); return false;">&quot;White Christmas&quot; on IMDB</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:tribe/event-links /-->
+
+<!-- wp:tribe/event-venue /-->
+
+<!-- wp:tribe/event-organizer /-->
