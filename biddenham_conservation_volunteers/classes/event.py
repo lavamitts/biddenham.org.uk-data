@@ -101,7 +101,7 @@ class Event:
         template += f"<p>On {self.date}, the Biddenham Conservation Volunteers will be carrying out {self.nature_of_task} at {self.location}. This will start at {self.start_time} and end at {self.end_time}. The session will be led by {self.leader}.</p>"
         if self.tools != "":
             template += f"<p>Please bring {self.tools}.</p>"
-        template += "<p>We hope to see you there.</p>"
+        # template += "<p>We hope to see you there.</p>"
         template += "\n<p><a href='/biddenham-conservation-volunteers/'>Find out more about the work of the Biddenham Conservation Volunteers</a>"
         template += "\n<p>If you would like to join us, please contact Gilly Cowan, and she will send you further information.</p>"
         template += '\n<p class="email icon"><a href="mailto:gillycowan@btinternet.com">gillycowan@btinternet.com</a></p>'
